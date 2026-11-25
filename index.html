@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alvaro &amp; Bárbara — 13.02.2027</title>
+  <meta name="description" content="Nos casamos el 13 de febrero de 2027. Te invitamos a celebrar con nosotros." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-sage: #EDF3EE;
+      --surface: #FFFFFF;
+      --primary: #2F5241;
+      --primary-dark: #233E31;
+      --accent: #C07A57;
+      --ink: #242B27;
+      --ink-soft: #5A6660;
+      --border: #DCE4DD;
+      --radius: 16px;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 55% 40% at 8% 8%, rgba(164, 189, 168, 0.22), transparent 68%),
+        radial-gradient(ellipse 48% 36% at 92% 18%, rgba(235, 211, 201, 0.22), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 15% 52%, rgba(215, 226, 214, 0.28), transparent 70%),
+        radial-gradient(ellipse 52% 40% at 88% 72%, rgba(173, 196, 176, 0.22), transparent 68%),
+        radial-gradient(ellipse 50% 38% at 35% 92%, rgba(232, 216, 198, 0.24), transparent 70%);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil tipo papel de acuarela */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 2.45rem);
+      line-height: 1.15;
+    }
+
+    .amp {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: normal;
+      font-weight: 400;
+      color: inherit;
+      font-size: 0.78em;
+      margin: 0 0.14em;
+      vertical-align: 0.04em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Portada con acuarela y esquinas botánicas */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 84px 22px 60px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255, 254, 251, 0.88) 0%, rgba(250, 247, 242, 0.45) 60%, rgba(227, 236, 229, 0.45) 100%);
+      border-top: 4px solid var(--primary);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .floral-corner {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .floral-tl {
+      top: -12px;
+      left: -14px;
+      width: clamp(230px, 44vw, 410px);
+      height: auto;
+      opacity: 0.92;
+    }
+
+    .floral-br {
+      bottom: -14px;
+      right: -14px;
+      width: clamp(210px, 38vw, 360px);
+      height: auto;
+      opacity: 0.9;
+    }
+
+    .guest-greeting {
+      display: none;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .hero-names {
+      font-size: clamp(3rem, 10.5vw, 5.1rem);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      color: var(--primary);
+      margin: 6px 0 18px;
+    }
+
+    .hero-date {
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 40px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      padding: 20px 30px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(47, 82, 65, 0.06);
+      margin-bottom: 44px;
+    }
+
+    .countdown-item {
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .countdown-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--primary);
+      display: block;
+    }
+
+    .countdown-label {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      z-index: 2;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.8;
+    }
+
+    .scroll-hint span {
+      font-size: 1rem;
+      color: var(--accent);
+      animation: floatDown 2s ease-in-out infinite;
+    }
+
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* Tarjetas de Evento */
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .event-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+      width: 100%;
+      box-shadow: 0 10px 28px rgba(47, 82, 65, 0.05);
+    }
+
+    .card-icon-wrap {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--bg-sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .card-icon {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.5;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 4.5vw, 2.15rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+
+    .card-meta {
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .card-address {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      max-width: 390px;
+      margin: 0 auto 24px;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: 1.5px solid var(--primary);
+      width: 100%;
+      padding: 15px 26px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Franja de Vestimenta */
+    .dresscode {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(164, 189, 168, 0.18), transparent 55%),
+        radial-gradient(ellipse at 85% 50%, rgba(192, 122, 87, 0.14), transparent 55%),
+        var(--primary);
+      color: #FAF7F2;
+      text-align: center;
+      padding: 52px 0;
+    }
+
+    .dresscode-value {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4.8vw, 2.35rem);
+      color: #FAF7F2;
+      letter-spacing: 0.02em;
+    }
+
+    /* Regalos / Cuentas */
+    .gifts-section {
+      background: transparent;
+    }
+
+    .bank-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      text-align: left;
+      box-shadow: 0 10px 28px rgba(47, 82, 65, 0.05);
+    }
+
+    .bank-block + .bank-block {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .bank-header {
+      margin-bottom: 12px;
+    }
+
+    .bank-title {
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .bank-owner {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background: var(--bg-sage);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .account-info {
+      min-width: 0;
+    }
+
+    .account-label {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .account-number {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      word-break: break-all;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-copy.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Formulario RSVP */
+    .rsvp-section {
+      background:
+        radial-gradient(ellipse 65% 50% at 10% 10%, rgba(164, 189, 168, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 90% 88%, rgba(235, 211, 201, 0.24), transparent 65%),
+        rgba(237, 243, 238, 0.72);
+      border-top: 1px solid var(--border);
+    }
+
+    .rsvp-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: 0 10px 28px rgba(47, 82, 65, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .form-helper {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: -4px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-option {
+      position: relative;
+    }
+
+    .choice-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .choice-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 48px;
+    }
+
+    .choice-option input:checked + label {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .rsvp-success {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .rsvp-success h3 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .rsvp-success p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      text-align: center;
+      padding: 40px 22px 48px;
+      color: rgba(250, 247, 242, 0.82);
+      font-size: 0.84rem;
+    }
+
+    .footer-monogram {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      color: #FAF7F2;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 56px 0;
+      }
+
+      .floral-tl {
+        width: 225px;
+        opacity: 0.78;
+      }
+
+      .floral-br {
+        width: 195px;
+        opacity: 0.78;
+      }
+
+      .countdown {
+        gap: 12px;
+        padding: 16px 18px;
+        border-radius: 18px;
+      }
+
+      .countdown-num {
+        font-size: 1.65rem;
+      }
+
+      .card {
+        padding: 34px 22px;
+      }
+
+      .bank-card,
+      .rsvp-card {
+        padding: 24px 20px;
+      }
+
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <header class="hero">
+    <!-- Detalle botánico acuarela arriba a la izquierda -->
+    <svg class="floral-corner floral-tl" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="wcSoftTL" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="12" />
+        </filter>
+        <linearGradient id="leafDarkTL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#355847" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#587A67" stop-opacity="0.62" />
+        </linearGradient>
+        <linearGradient id="leafSageTL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#87A48E" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#B7CBB8" stop-opacity="0.38" />
+        </linearGradient>
+        <linearGradient id="leafOliveTL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#9BB17E" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#C8D6AC" stop-opacity="0.45" />
+        </linearGradient>
+        <radialGradient id="roseOuterTL" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FBF3EE" stop-opacity="0.96" />
+          <stop offset="65%" stop-color="#F2DDD4" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#E5C5BA" stop-opacity="0.58" />
+        </radialGradient>
+        <radialGradient id="roseInnerTL" cx="45%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#E5BFB2" stop-opacity="0.9" />
+          <stop offset="60%" stop-color="#F4DFD7" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#FDF7F4" stop-opacity="0.75" />
+        </radialGradient>
+      </defs>
+
+      <!-- Manchas de acuarela de fondo -->
+      <circle cx="110" cy="105" r="88" fill="#E8D8CE" opacity="0.38" filter="url(#wcSoftTL)" />
+      <circle cx="225" cy="70" r="68" fill="#B6CBB9" opacity="0.32" filter="url(#wcSoftTL)" />
+      <circle cx="72" cy="235" r="62" fill="#C4D4C3" opacity="0.28" filter="url(#wcSoftTL)" />
+
+      <!-- Ramita dorada delicada -->
+      <g stroke="#C6A77D" stroke-width="1.2" stroke-linecap="round" opacity="0.75">
+        <path d="M20 55 C55 48, 82 32, 118 8" />
+        <path d="M52 46 C44 26, 56 12, 70 8 C66 24, 62 36, 52 46 Z" fill="none" />
+        <path d="M78 32 C92 18, 110 18, 122 24 C108 32, 92 36, 78 32 Z" fill="none" />
+        <path d="M36 168 C22 195, 16 226, 20 264" />
+        <path d="M22 214 C8 206, 4 192, 10 182 C20 192, 24 202, 22 214 Z" fill="none" />
+      </g>
+
+      <!-- Rama descendente en salvia claro -->
+      <g>
+        <path d="M76 155 C66 222, 56 286, 42 362" stroke="#8CA692" stroke-width="1.4" stroke-linecap="round" opacity="0.6" />
+        <path d="M68 205 C42 215, 24 236, 18 258 C42 250, 60 232, 68 205 Z" fill="url(#leafSageTL)" />
+        <path d="M64 238 C86 250, 100 272, 102 296 C80 284, 68 264, 64 238 Z" fill="url(#leafSageTL)" />
+        <path d="M56 276 C32 288, 18 308, 14 330 C36 322, 50 302, 56 276 Z" fill="url(#leafSageTL)" />
+        <path d="M50 308 C68 320, 78 340, 78 360 C60 348, 52 330, 50 308 Z" fill="url(#leafSageTL)" />
+      </g>
+
+      <!-- Rama superior horizontal de eucalipto -->
+      <g>
+        <path d="M130 92 C192 78, 258 58, 336 22" stroke="#4D6D5B" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
+        <path d="M168 82 C190 52, 228 44, 256 54 C232 76, 198 86, 168 82 Z" fill="url(#leafDarkTL)" />
+        <path d="M214 68 C236 86, 266 94, 294 84 C272 64, 242 58, 214 68 Z" fill="url(#leafDarkTL)" />
+        <ellipse cx="266" cy="40" rx="18" ry="13" transform="rotate(-18 266 40)" fill="url(#leafSageTL)" />
+        <ellipse cx="298" cy="24" rx="15" ry="11" transform="rotate(-24 298 24)" fill="url(#leafDarkTL)" />
+        <ellipse cx="322" cy="52" rx="14" ry="10" transform="rotate(14 322 52)" fill="url(#leafSageTL)" />
+        <!-- Pequeñas bayas/puntos -->
+        <circle cx="242" cy="108" r="3.2" fill="#3D5D4C" opacity="0.65" />
+        <circle cx="256" cy="116" r="2.4" fill="#3D5D4C" opacity="0.55" />
+        <circle cx="228" cy="118" r="2.1" fill="#6F8C78" opacity="0.55" />
+        <circle cx="195" cy="138" r="2.6" fill="#3D5D4C" opacity="0.5" />
+      </g>
+
+      <!-- Hojas grandes cerca de la rosa -->
+      <path d="M105 148 C82 184, 72 222, 82 254 C106 232, 118 190, 105 148 Z" fill="url(#leafDarkTL)" />
+      <path d="M132 142 C126 176, 138 206, 162 222 C164 190, 154 162, 132 142 Z" fill="url(#leafOliveTL)" />
+      <path d="M148 118 C178 128, 202 152, 210 180 C180 172, 158 148, 148 118 Z" fill="url(#leafOliveTL)" />
+      <path d="M88 68 C62 42, 34 32, 8 36 C24 62, 54 78, 88 68 Z" fill="url(#leafDarkTL)" />
+
+      <!-- Rosa acuarela suave -->
+      <g transform="translate(106 106)">
+        <ellipse cx="-26" cy="-12" rx="34" ry="26" transform="rotate(-24 -26 -12)" fill="url(#roseOuterTL)" />
+        <ellipse cx="22" cy="-24" rx="32" ry="24" transform="rotate(20 22 -24)" fill="url(#roseOuterTL)" />
+        <ellipse cx="32" cy="14" rx="30" ry="25" transform="rotate(-12 32 14)" fill="url(#roseOuterTL)" />
+        <ellipse cx="-14" cy="28" rx="32" ry="23" transform="rotate(18 -14 28)" fill="url(#roseOuterTL)" />
+        <ellipse cx="4" cy="4" rx="28" ry="24" fill="url(#roseInnerTL)" />
+        <path d="M-12 2 C-12 -10, 6 -16, 14 -6 C20 2, 12 16, 0 14 C-10 12, -10 2, -2 -2 C4 -4, 8 0, 6 5" stroke="#D29F90" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.65" />
+      </g>
+    </svg>
+
+    <!-- Detalle botánico acuarela abajo a la derecha -->
+    <svg class="floral-corner floral-br" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="wcSoftBR" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="12" />
+        </filter>
+        <linearGradient id="leafDarkBR" x1="1" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#2F5241" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#5B7E6A" stop-opacity="0.58" />
+        </linearGradient>
+        <linearGradient id="leafSageBR" x1="1" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#89A690" stop-opacity="0.64" />
+          <stop offset="100%" stop-color="#C0D2C1" stop-opacity="0.34" />
+        </linearGradient>
+        <linearGradient id="leafOliveBR" x1="1" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#9EB47F" stop-opacity="0.74" />
+          <stop offset="100%" stop-color="#D2DEB9" stop-opacity="0.44" />
+        </linearGradient>
+      </defs>
+
+      <!-- Velos acuarela -->
+      <circle cx="290" cy="300" r="84" fill="#C4D4C3" opacity="0.34" filter="url(#wcSoftBR)" />
+      <circle cx="215" cy="330" r="58" fill="#EBD8CA" opacity="0.32" filter="url(#wcSoftBR)" />
+
+      <!-- Ramita dorada delicada -->
+      <g stroke="#C6A77D" stroke-width="1.2" stroke-linecap="round" opacity="0.78">
+        <path d="M275 362 C230 350, 192 332, 152 310" />
+        <path d="M214 342 C196 322, 174 316, 154 322 C170 338, 192 346, 214 342 Z" fill="none" />
+        <path d="M242 350 C230 332, 224 314, 232 298 C246 314, 250 332, 242 350 Z" fill="none" />
+      </g>
+
+      <!-- Rama vertical en salvia claro -->
+      <g>
+        <path d="M332 330 C338 258, 344 188, 356 108" stroke="#8BA591" stroke-width="1.4" stroke-linecap="round" opacity="0.58" />
+        <path d="M336 254 C312 242, 294 222, 288 198 C312 208, 328 228, 336 254 Z" fill="url(#leafSageBR)" />
+        <path d="M340 218 C362 204, 372 184, 374 162 C354 174, 344 194, 340 218 Z" fill="url(#leafSageBR)" />
+        <path d="M344 182 C322 170, 308 150, 304 128 C326 138, 338 158, 344 182 Z" fill="url(#leafSageBR)" />
+        <path d="M350 144 C368 132, 376 114, 376 96 C360 108, 352 124, 350 144 Z" fill="url(#leafSageBR)" />
+      </g>
+
+      <!-- Hojas principales oscuras y oliva -->
+      <path d="M312 318 C310 272, 326 232, 352 204 C358 246, 344 288, 312 318 Z" fill="url(#leafDarkBR)" />
+      <path d="M294 334 C258 310, 234 274, 228 238 C264 256, 288 292, 294 334 Z" fill="url(#leafOliveBR)" />
+      <path d="M280 344 C242 346, 208 362, 186 380 C224 380, 258 368, 280 344 Z" fill="url(#leafDarkBR)" />
+      <path d="M324 336 C348 318, 368 308, 384 312 C372 332, 350 342, 324 336 Z" fill="url(#leafOliveBR)" />
+
+      <!-- Detalles de bayas -->
+      <circle cx="268" cy="276" r="3" fill="#2F5241" opacity="0.6" />
+      <circle cx="256" cy="264" r="2.2" fill="#2F5241" opacity="0.5" />
+      <circle cx="282" cy="260" r="2.2" fill="#6F8C78" opacity="0.5" />
+    </svg>
+
+    <div class="hero-content">
+      <p id="guestGreeting" class="guest-greeting"></p>
+      <span class="eyebrow">Nos casamos</span>
+      <h1 class="hero-names">Alvaro<span class="amp">&amp;</span>Bárbara</h1>
+      <p class="hero-date">13 · Febrero · 2027</p>
+
+      <div class="countdown" aria-label="Cuenta regresiva">
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-days">--</span>
+          <span class="countdown-label">Días</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-hours">--</span>
+          <span class="countdown-label">Hs</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-mins">--</span>
+          <span class="countdown-label">Min</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-secs">--</span>
+          <span class="countdown-label">Seg</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#evento" class="scroll-hint">
+      Ver invitación
+      <span>↓</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- CEREMONIA Y CELEBRACIÓN -->
+    <section id="evento" class="reveal">
+      <div class="container">
+        <div class="event-stack">
+          <!-- Parroquia -->
+          <article class="card">
+            <div class="card-icon-wrap">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4" />
+                <path d="M10 4h4" />
+                <path d="M6 10l6-4 6 4" />
+                <path d="M6 10v11h12V10" />
+                <path d="M10 21v-5a2 2 0 0 1 4 0v5" />
+              </svg>
+            </div>
+            <div class="card-tag">Ceremonia</div>
+            <h3 class="card-title">Parroquia San Antonio y Santa Clara</h3>
+            <p class="card-meta">Sábado 13 de febrero · 19:30 hs</p>
+            <p class="card-address">Canelones 1680, Montevideo</p>
+            <a
+              class="btn btn-outline"
+              href="https://www.google.com/maps/search/?api=1&query=Parroquia+San+Antonio+y+Santa+Clara,+Canelones+1680,+Montevideo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver mapa
+            </a>
+          </article>
+
+          <!-- Celebración -->
+          <article class="card">
+            <div class="card-icon-wrap">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 22h8" />
+                <path d="M12 15v7" />
+                <path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z" />
+              </svg>
+            </div>
+            <div class="card-tag">Celebración</div>
+            <h3 class="card-title">La Cachimba</h3>
+            <p class="card-address">Ruta 6 Km 25300, 91100 Toledo, Departamento de Canelones</p>
+            <a
+              class="btn btn-outline"
+              href="https://www.google.com/maps/search/?api=1&query=La+Cachimba,+Ruta+6+Km+25300,+Toledo,+Canelones,+Uruguay"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver mapa
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VESTIMENTA -->
+    <section id="vestimenta" class="dresscode reveal">
+      <div class="container">
+        <p class="dresscode-value">Vestimenta Formal</p>
+      </div>
+    </section>
+
+    <!-- REGALOS -->
+    <section id="regalos" class="gifts-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2>Si querés regalarnos</h2>
+        </div>
+
+        <div class="bank-card">
+          <!-- Cuenta en Dólares -->
+          <div class="bank-block">
+            <div class="bank-header">
+              <h3 class="bank-title">BROU USD <span class="bank-owner">/ Barbara Venosa</span></h3>
+            </div>
+
+            <div class="account-row">
+              <div class="account-info">
+                <span class="account-number">00188577600002</span>
+              </div>
+              <button type="button" class="btn-copy" data-copy="00188577600002">Copiar</button>
+            </div>
+          </div>
+
+          <!-- Cuenta en Pesos -->
+          <div class="bank-block">
+            <div class="bank-header">
+              <h3 class="bank-title">Santander $ <span class="bank-owner">/ Alvaro Ceballos</span></h3>
+            </div>
+
+            <div class="account-row">
+              <div class="account-info">
+                <span class="account-label">Desde Santander · Suc. 70 - Golf</span>
+                <span class="account-number">7003113820</span>
+              </div>
+              <button type="button" class="btn-copy" data-copy="7003113820">Copiar</button>
+            </div>
+
+            <div class="account-row">
+              <div class="account-info">
+                <span class="account-label">Desde otros bancos</span>
+                <span class="account-number">0070007003113820</span>
+              </div>
+              <button type="button" class="btn-copy" data-copy="0070007003113820">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMACIÓN -->
+    <section id="rsvp" class="rsvp-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2>Confirmar asistencia</h2>
+        </div>
+
+        <div class="rsvp-card">
+          <form id="rsvpForm">
+            <div class="form-group">
+              <label class="form-label" for="guestName">Nombre y apellido</label>
+              <input
+                type="text"
+                id="guestName"
+                name="guestName"
+                placeholder="Ej. María González"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">¿Confirmás tu asistencia?</span>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input type="radio" id="attYes" name="attendance" value="Sí, confirmo asistencia" checked />
+                  <label for="attYes">Sí, ahí estaré</label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" id="attNo" name="attendance" value="No podré asistir" />
+                  <label for="attNo">No podré asistir</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="attendingOnly">
+              <div class="form-group">
+                <span class="form-label">¿Necesitás transporte?</span>
+                <span class="form-helper">Una amiga se va a encargar de alquilar ómnibus para el traslado.</span>
+                <div class="choice-grid">
+                  <div class="choice-option">
+                    <input type="radio" id="busYes" name="transport" value="Sí, necesito ómnibus" />
+                    <label for="busYes">Sí, necesito ómnibus</label>
+                  </div>
+                  <div class="choice-option">
+                    <input type="radio" id="busNo" name="transport" value="No, voy por mi cuenta" />
+                    <label for="busNo">No, voy por mi cuenta</label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="phoneGroup" class="form-group hidden">
+                <label class="form-label" for="guestPhone">Celular</label>
+                <span class="form-helper">Dejá tu celular para que ella te contacte.</span>
+                <input
+                  type="tel"
+                  id="guestPhone"
+                  name="guestPhone"
+                  placeholder="Ej. 099 123 456"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="diet">Restricciones alimentarias (opcional)</label>
+                <input
+                  type="text"
+                  id="diet"
+                  name="diet"
+                  placeholder="Celíaco, vegetariano, alergias..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="song">¿Qué canción no puede faltar? (opcional)</label>
+                <input
+                  type="text"
+                  id="song"
+                  name="song"
+                  placeholder="Tema o artista..."
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Mensaje para nosotros (opcional)</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Dejanos un saludo o aclaración..."
+              ></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary">Confirmar asistencia</button>
+          </form>
+
+          <div id="rsvpSuccess" class="rsvp-success hidden">
+            <h3>¡Gracias por confirmar!</h3>
+            <p>Ya registramos tu respuesta. Nos vemos el 13 de febrero.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-monogram">A<span class="amp">&amp;</span>B</p>
+    <p>13 de febrero de 2027 · Montevideo</p>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      googleSheetUrl: 'https://script.google.com/macros/s/AKfycbyRVy6oi3hlvVRelTZ1jNhUaQJqXFnDNCrDX-QM2SPkX5hk5M9BEM3bYnmQInuUAbwx/exec',
+      whatsappNumber: '59899000000',
+      weddingDateISO: '2027-02-13T19:30:00-03:00'
+    };
+
+    // 1. Saludo personalizado (?i=Nombre)
+    (function initPersonalization() {
+      const params = new URLSearchParams(window.location.search);
+      const invited = (params.get('i') || params.get('invitado') || '').trim();
+      if (!invited) return;
+
+      const greetingEl = document.getElementById('guestGreeting');
+      const nameInput = document.getElementById('guestName');
+
+      greetingEl.textContent = `Hola, ${invited}`;
+      greetingEl.style.display = 'block';
+      if (nameInput && !nameInput.value) {
+        nameInput.value = invited;
+      }
+    })();
+
+    // 2. Cuenta regresiva
+    (function initCountdown() {
+      const target = new Date(CONFIG.weddingDateISO).getTime();
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      const sEl = document.getElementById('cd-secs');
+
+      function update() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          dEl.textContent = '0';
+          hEl.textContent = '00';
+          mEl.textContent = '00';
+          sEl.textContent = '00';
+          return;
+        }
+        dEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
+        hEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+        mEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+        sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // 3. Copiar cuentas
+    document.querySelectorAll('.btn-copy').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy');
+        const markCopied = () => {
+          const original = btn.textContent;
+          btn.textContent = '¡Copiado!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      });
+    });
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // 4. Lógica condicional: asistencia -> transporte -> celular
+    const attYes = document.getElementById('attYes');
+    const busYes = document.getElementById('busYes');
+    const busNo = document.getElementById('busNo');
+    const attendingOnly = document.getElementById('attendingOnly');
+    const phoneGroup = document.getElementById('phoneGroup');
+    const phoneInput = document.getElementById('guestPhone');
+
+    function syncFormFields() {
+      const isAttending = attYes.checked;
+      attendingOnly.classList.toggle('hidden', !isAttending);
+
+      busYes.required = isAttending;
+      busNo.required = isAttending;
+
+      const needsBus = isAttending && busYes.checked;
+      phoneGroup.classList.toggle('hidden', !needsBus);
+      phoneInput.required = needsBus;
+      if (!needsBus) {
+        phoneInput.value = '';
+      }
+    }
+
+    document.querySelectorAll('input[name="attendance"], input[name="transport"]').forEach((el) => {
+      el.addEventListener('change', syncFormFields);
+    });
+    syncFormFields();
+
+    // 5. Envío del formulario (Google Sheets o respaldo WhatsApp)
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const submitBtn = document.getElementById('submitBtn');
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('guestName').value.trim();
+      const isAttending = attYes.checked;
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const transportChecked = document.querySelector('input[name="transport"]:checked');
+      const transport = isAttending && transportChecked ? transportChecked.value : '';
+      const phone = isAttending && busYes.checked ? phoneInput.value.trim() : '';
+      const diet = isAttending ? document.getElementById('diet').value.trim() : '';
+      const song = isAttending ? document.getElementById('song').value.trim() : '';
+      const message = document.getElementById('message').value.trim();
+
+      if (CONFIG.googleSheetUrl) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        const payload = new URLSearchParams({
+          nombre: name,
+          asistencia: attendance,
+          transporte: transport,
+          celular: phone,
+          restricciones: diet,
+          cancion: song,
+          mensaje: message
+        });
+
+        try {
+          await fetch(CONFIG.googleSheetUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: payload
+          });
+          rsvpForm.classList.add('hidden');
+          rsvpSuccess.classList.remove('hidden');
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirmar asistencia';
+          alert('No pudimos enviar la confirmación. Probá de nuevo en unos segundos.');
+        }
+        return;
+      }
+
+      // Respaldo por WhatsApp si googleSheetUrl queda vacío
+      const lines = [
+        `Hola Alvaro & Bárbara! Confirmo desde la invitación:`,
+        `• Nombre: ${name}`,
+        `• Asistencia: ${attendance}`
+      ];
+      if (isAttending) {
+        lines.push(`• Transporte: ${transport}`);
+        if (phone) lines.push(`• Celular: ${phone}`);
+        if (diet) lines.push(`• Restricciones alimentarias: ${diet}`);
+        if (song) lines.push(`• Canción: ${song}`);
+      }
+      if (message) lines.push(`• Mensaje: ${message}`);
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // 6. Animación suave al scrollear
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
