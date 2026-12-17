@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alvaro &amp; Bárbara — 13.02.2027</title>
   <meta name="description" content="Nos casamos el 13 de febrero de 2027. Te invitamos a celebrar con nosotros." />
+  <meta name="theme-color" content="#2F5241" />
+
+  <!-- Vista previa al compartir por WhatsApp (reemplazar TU-LINK por tu dominio final de Vercel) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alvaro &amp; Bárbara — 13 de febrero de 2027" />
+  <meta property="og:description" content="Nos casamos y queremos celebrarlo con vos. Confirmá tu asistencia hasta el 18 de enero." />
+  <meta property="og:image" content="https://TU-LINK.vercel.app/flores.png" />
+
+  <!-- Ícono de pestaña -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232F5241'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF7F2' font-family='Georgia,serif' font-size='22'%3EA%26B%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,10 +27,14 @@
       --surface: #FFFFFF;
       --primary: #2F5241;
       --primary-dark: #233E31;
-      --accent: #C07A57;
+      --accent: #B7966B;
       --ink: #242B27;
       --ink-soft: #5A6660;
       --border: #DCE4DD;
+      --frame-border: rgba(47, 82, 65, 0.16);
+      --error-ink: #9A3B31;
+      --error-bg: #FDF2F0;
+      --error-border: #EAC5BE;
       --radius: 16px;
       --serif: 'Cormorant Garamond', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -39,11 +53,10 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 55% 40% at 8% 8%, rgba(164, 189, 168, 0.22), transparent 68%),
-        radial-gradient(ellipse 48% 36% at 92% 18%, rgba(235, 211, 201, 0.22), transparent 65%),
-        radial-gradient(ellipse 60% 45% at 15% 52%, rgba(215, 226, 214, 0.28), transparent 70%),
-        radial-gradient(ellipse 52% 40% at 88% 72%, rgba(173, 196, 176, 0.22), transparent 68%),
-        radial-gradient(ellipse 50% 38% at 35% 92%, rgba(232, 216, 198, 0.24), transparent 70%);
+        radial-gradient(ellipse 60% 42% at 10% 10%, rgba(164, 189, 168, 0.16), transparent 68%),
+        radial-gradient(ellipse 50% 38% at 92% 20%, rgba(226, 207, 182, 0.2), transparent 66%),
+        radial-gradient(ellipse 58% 44% at 14% 58%, rgba(215, 226, 214, 0.2), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 88% 82%, rgba(228, 214, 194, 0.18), transparent 68%);
       color: var(--ink);
       font-family: var(--sans);
       font-weight: 400;
@@ -53,14 +66,14 @@
       overflow-x: hidden;
     }
 
-    /* Textura sutil tipo papel de acuarela */
+    /* Textura muy sutil tipo papel */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.045;
+      opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
@@ -77,11 +90,11 @@
     }
 
     section {
-      padding: 72px 0;
+      padding: 80px 0;
     }
 
     .eyebrow {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -114,7 +127,7 @@
     .reveal {
       opacity: 0;
       transform: translateY(16px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     .reveal.visible {
@@ -130,7 +143,7 @@
       }
     }
 
-    /* Portada con acuarela y esquinas botánicas */
+    /* Portada con flores reales en acuarela */
     .hero {
       min-height: 100svh;
       display: flex;
@@ -138,12 +151,22 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 84px 22px 60px;
+      padding: 88px 28px 92px;
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255, 254, 251, 0.88) 0%, rgba(250, 247, 242, 0.45) 60%, rgba(227, 236, 229, 0.45) 100%);
-      border-top: 4px solid var(--primary);
+        radial-gradient(ellipse 72% 58% at 50% 46%, rgba(255, 254, 250, 0.9) 0%, rgba(250, 247, 242, 0.6) 62%, rgba(235, 240, 234, 0.45) 100%);
+    }
+
+    /* Marco fino redondeado en la portada */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--frame-border);
+      border-radius: 18px;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .hero-content {
@@ -152,28 +175,32 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
+      max-width: 520px;
     }
 
+    /* Flores reales en acuarela (flores.png en la misma carpeta que index.html) */
     .floral-corner {
       position: absolute;
       pointer-events: none;
       z-index: 1;
       user-select: none;
+      height: auto;
+      mix-blend-mode: multiply;
     }
 
     .floral-tl {
-      top: -12px;
-      left: -14px;
-      width: clamp(230px, 44vw, 410px);
-      height: auto;
-      opacity: 0.92;
+      top: 4px;
+      left: 4px;
+      width: clamp(200px, 38vw, 360px);
+      opacity: 0.94;
     }
 
     .floral-br {
-      bottom: -14px;
-      right: -14px;
-      width: clamp(210px, 38vw, 360px);
-      height: auto;
+      bottom: 4px;
+      right: 4px;
+      width: clamp(180px, 34vw, 325px);
+      transform: rotate(180deg);
       opacity: 0.9;
     }
 
@@ -181,7 +208,7 @@
       display: none;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       color: var(--primary);
       margin-bottom: 14px;
     }
@@ -194,12 +221,14 @@
       margin: 6px 0 18px;
     }
 
+    /* Fecha en sans-serif bien legible */
     .hero-date {
-      font-size: 0.92rem;
+      font-family: var(--sans);
+      font-size: 0.96rem;
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: #3B4941;
       margin-bottom: 40px;
     }
 
@@ -208,24 +237,24 @@
       display: flex;
       justify-content: center;
       gap: 22px;
-      padding: 20px 30px;
-      background: rgba(255, 255, 255, 0.82);
+      padding: 18px 28px;
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 999px;
       box-shadow: 0 8px 24px rgba(47, 82, 65, 0.06);
-      margin-bottom: 44px;
+      font-variant-numeric: tabular-nums;
     }
 
     .countdown-item {
-      min-width: 52px;
+      min-width: 50px;
       text-align: center;
     }
 
     .countdown-num {
       font-family: var(--serif);
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 600;
       line-height: 1.1;
       color: var(--primary);
@@ -244,8 +273,8 @@
 
     .scroll-hint {
       position: absolute;
-      bottom: 24px;
-      z-index: 2;
+      bottom: 28px;
+      z-index: 3;
       font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.18em;
@@ -255,8 +284,11 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      opacity: 0.8;
+      gap: 4px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.72);
+      opacity: 0.88;
     }
 
     .scroll-hint span {
@@ -270,35 +302,41 @@
       50% { transform: translateY(4px); }
     }
 
-    /* Tarjetas de Evento */
+    /* Tarjetas de Evento (protagonistas) */
     .section-header {
       text-align: center;
       margin-bottom: 32px;
     }
 
+    .rsvp-deadline {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
     .event-stack {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 28px;
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid var(--border);
       border-top: 3px solid var(--primary);
       border-radius: var(--radius);
-      padding: 40px 32px;
+      padding: 46px 34px;
       text-align: center;
       width: 100%;
-      box-shadow: 0 10px 28px rgba(47, 82, 65, 0.05);
+      box-shadow: 0 12px 32px rgba(47, 82, 65, 0.06);
     }
 
     .card-icon-wrap {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 16px;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
       border-radius: 50%;
       background: var(--bg-sage);
       display: flex;
@@ -308,40 +346,40 @@
     }
 
     .card-icon {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       stroke-width: 1.5;
     }
 
     .card-tag {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .card-title {
       font-family: var(--serif);
-      font-size: clamp(1.75rem, 4.5vw, 2.15rem);
-      line-height: 1.2;
-      margin-bottom: 14px;
+      font-size: clamp(1.9rem, 4.8vw, 2.3rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
       color: var(--primary);
     }
 
     .card-meta {
-      font-size: 0.96rem;
+      font-size: 1rem;
       color: var(--ink);
       margin-bottom: 6px;
       font-weight: 500;
     }
 
     .card-address {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--ink-soft);
-      max-width: 390px;
-      margin: 0 auto 24px;
+      max-width: 400px;
+      margin: 0 auto 28px;
     }
 
     /* Botones */
@@ -360,6 +398,13 @@
       text-decoration: none;
       cursor: pointer;
       transition: all 0.2s ease;
+    }
+
+    .btn:focus-visible,
+    .btn-copy:focus-visible,
+    .btn-link:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .btn-outline {
@@ -391,74 +436,122 @@
       cursor: wait;
     }
 
+    .btn-link {
+      margin-top: 20px;
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    .btn-link:hover {
+      color: var(--primary-dark);
+    }
+
     /* Franja de Vestimenta */
     .dresscode {
       background:
         radial-gradient(ellipse at 20% 50%, rgba(164, 189, 168, 0.18), transparent 55%),
-        radial-gradient(ellipse at 85% 50%, rgba(192, 122, 87, 0.14), transparent 55%),
+        radial-gradient(ellipse at 85% 50%, rgba(183, 150, 107, 0.16), transparent 55%),
         var(--primary);
       color: #FAF7F2;
       text-align: center;
-      padding: 52px 0;
+      padding: 60px 0;
     }
 
     .dresscode-value {
       font-family: var(--serif);
-      font-size: clamp(1.9rem, 4.8vw, 2.35rem);
+      font-size: clamp(2rem, 5vw, 2.5rem);
       color: #FAF7F2;
       letter-spacing: 0.02em;
     }
 
-    /* Regalos / Cuentas */
+    /* Regalos: siempre visible, compacto y sobrio */
     .gifts-section {
       background: transparent;
+      padding: 52px 0;
+      text-align: center;
     }
 
-    .bank-card {
-      background: rgba(255, 255, 255, 0.9);
+    .gifts-box {
+      max-width: 460px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 26px;
+      border-radius: 14px;
+      padding: 26px 24px 24px;
+      box-shadow: 0 8px 22px rgba(47, 82, 65, 0.04);
+    }
+
+    .gifts-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .gifts-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      stroke-width: 1.5;
+    }
+
+    .gifts-title {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3.8vw, 1.75rem);
+      font-weight: 500;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .bank-list {
       text-align: left;
-      box-shadow: 0 10px 28px rgba(47, 82, 65, 0.05);
     }
 
     .bank-block + .bank-block {
-      margin-top: 24px;
-      padding-top: 24px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
     .bank-header {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .bank-title {
       font-family: var(--serif);
-      font-size: 1.48rem;
+      font-size: 1.22rem;
       color: var(--primary);
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .bank-owner {
       font-family: var(--sans);
-      font-size: 0.88rem;
+      font-size: 0.78rem;
       color: var(--ink-soft);
       font-weight: 400;
-      margin-left: 4px;
+      margin-left: 3px;
     }
 
     .account-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
+      gap: 10px;
+      padding: 10px 12px;
       background: var(--bg-sage);
-      border-radius: 10px;
-      margin-top: 10px;
+      border-radius: 9px;
+      margin-top: 7px;
     }
 
     .account-info {
@@ -466,37 +559,41 @@
     }
 
     .account-label {
-      font-size: 0.76rem;
+      font-size: 0.71rem;
       color: var(--ink-soft);
       display: block;
       margin-bottom: 2px;
+      line-height: 1.3;
     }
 
     .account-number {
-      font-size: 0.96rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--ink);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.025em;
+      font-variant-numeric: tabular-nums;
+      display: block;
       word-break: break-all;
     }
 
     .btn-copy {
       flex-shrink: 0;
       background: var(--surface);
-      border: 1px solid var(--primary);
+      border: 1px solid var(--border);
       color: var(--primary);
       font-family: var(--sans);
-      font-size: 0.72rem;
+      font-size: 0.67rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .btn-copy:hover {
+      border-color: var(--primary);
       background: var(--primary);
       color: #FFFFFF;
     }
@@ -510,17 +607,17 @@
     /* Formulario RSVP */
     .rsvp-section {
       background:
-        radial-gradient(ellipse 65% 50% at 10% 10%, rgba(164, 189, 168, 0.22), transparent 65%),
-        radial-gradient(ellipse 55% 45% at 90% 88%, rgba(235, 211, 201, 0.24), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 10% 10%, rgba(164, 189, 168, 0.2), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 90% 88%, rgba(226, 207, 182, 0.22), transparent 65%),
         rgba(237, 243, 238, 0.72);
       border-top: 1px solid var(--border);
     }
 
     .rsvp-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 36px 28px;
+      padding: 38px 30px;
       box-shadow: 0 10px 28px rgba(47, 82, 65, 0.06);
     }
 
@@ -544,6 +641,7 @@
       margin-bottom: 10px;
     }
 
+    /* 16px evita el zoom automático en iPhone Safari */
     input[type="text"],
     input[type="tel"],
     textarea {
@@ -554,7 +652,8 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 0.94rem;
+      font-size: 16px;
+      line-height: 1.4;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -568,7 +667,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 84px;
+      min-height: 86px;
     }
 
     .choice-grid {
@@ -598,7 +697,7 @@
       border-radius: 10px;
       background: var(--bg);
       color: var(--ink-soft);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -611,13 +710,30 @@
       color: #FFFFFF;
     }
 
+    .choice-option input:focus-visible + label {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .form-error {
+      margin-bottom: 16px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
     .hidden {
       display: none;
     }
 
     .rsvp-success {
       text-align: center;
-      padding: 20px 8px;
+      padding: 22px 8px;
     }
 
     .rsvp-success h3 {
@@ -635,7 +751,7 @@
     footer {
       background: var(--primary);
       text-align: center;
-      padding: 40px 22px 48px;
+      padding: 42px 22px 50px;
       color: rgba(250, 247, 242, 0.82);
       font-size: 0.84rem;
     }
@@ -649,23 +765,44 @@
 
     @media (max-width: 480px) {
       section {
-        padding: 56px 0;
+        padding: 60px 0;
+      }
+
+      .hero {
+        padding: 74px 22px 84px;
+      }
+
+      .hero::before {
+        inset: 10px;
+        border-radius: 14px;
       }
 
       .floral-tl {
-        width: 225px;
-        opacity: 0.78;
+        width: 205px;
+        top: 2px;
+        left: 2px;
+        opacity: 0.88;
       }
 
       .floral-br {
-        width: 195px;
-        opacity: 0.78;
+        width: 175px;
+        bottom: 2px;
+        right: 2px;
+        opacity: 0.82;
+      }
+
+      .scroll-hint {
+        bottom: 20px;
       }
 
       .countdown {
         gap: 12px;
-        padding: 16px 18px;
+        padding: 15px 18px;
         border-radius: 18px;
+      }
+
+      .countdown-item {
+        min-width: 44px;
       }
 
       .countdown-num {
@@ -673,16 +810,48 @@
       }
 
       .card {
-        padding: 34px 22px;
+        padding: 38px 22px;
       }
 
-      .bank-card,
+      .gifts-section {
+        padding: 44px 0;
+      }
+
+      .gifts-box {
+        padding: 22px 18px;
+      }
+
+      .account-number {
+        font-size: 0.83rem;
+        letter-spacing: 0.015em;
+      }
+
       .rsvp-card {
-        padding: 24px 20px;
+        padding: 26px 20px;
       }
 
       .choice-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* Ajuste extra para pantallas cortas (ej. navegador interno de WhatsApp) */
+    @media (max-height: 680px) {
+      .hero {
+        padding-top: 64px;
+        padding-bottom: 76px;
+      }
+
+      .hero-date {
+        margin-bottom: 26px;
+      }
+
+      .floral-tl {
+        width: 175px;
+      }
+
+      .floral-br {
+        width: 150px;
       }
     }
   </style>
@@ -691,142 +860,8 @@
 
   <!-- PORTADA -->
   <header class="hero">
-    <!-- Detalle botánico acuarela arriba a la izquierda -->
-    <svg class="floral-corner floral-tl" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <filter id="wcSoftTL" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="12" />
-        </filter>
-        <linearGradient id="leafDarkTL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#355847" stop-opacity="0.88" />
-          <stop offset="100%" stop-color="#587A67" stop-opacity="0.62" />
-        </linearGradient>
-        <linearGradient id="leafSageTL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#87A48E" stop-opacity="0.65" />
-          <stop offset="100%" stop-color="#B7CBB8" stop-opacity="0.38" />
-        </linearGradient>
-        <linearGradient id="leafOliveTL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#9BB17E" stop-opacity="0.72" />
-          <stop offset="100%" stop-color="#C8D6AC" stop-opacity="0.45" />
-        </linearGradient>
-        <radialGradient id="roseOuterTL" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FBF3EE" stop-opacity="0.96" />
-          <stop offset="65%" stop-color="#F2DDD4" stop-opacity="0.88" />
-          <stop offset="100%" stop-color="#E5C5BA" stop-opacity="0.58" />
-        </radialGradient>
-        <radialGradient id="roseInnerTL" cx="45%" cy="45%" r="55%">
-          <stop offset="0%" stop-color="#E5BFB2" stop-opacity="0.9" />
-          <stop offset="60%" stop-color="#F4DFD7" stop-opacity="0.92" />
-          <stop offset="100%" stop-color="#FDF7F4" stop-opacity="0.75" />
-        </radialGradient>
-      </defs>
-
-      <!-- Manchas de acuarela de fondo -->
-      <circle cx="110" cy="105" r="88" fill="#E8D8CE" opacity="0.38" filter="url(#wcSoftTL)" />
-      <circle cx="225" cy="70" r="68" fill="#B6CBB9" opacity="0.32" filter="url(#wcSoftTL)" />
-      <circle cx="72" cy="235" r="62" fill="#C4D4C3" opacity="0.28" filter="url(#wcSoftTL)" />
-
-      <!-- Ramita dorada delicada -->
-      <g stroke="#C6A77D" stroke-width="1.2" stroke-linecap="round" opacity="0.75">
-        <path d="M20 55 C55 48, 82 32, 118 8" />
-        <path d="M52 46 C44 26, 56 12, 70 8 C66 24, 62 36, 52 46 Z" fill="none" />
-        <path d="M78 32 C92 18, 110 18, 122 24 C108 32, 92 36, 78 32 Z" fill="none" />
-        <path d="M36 168 C22 195, 16 226, 20 264" />
-        <path d="M22 214 C8 206, 4 192, 10 182 C20 192, 24 202, 22 214 Z" fill="none" />
-      </g>
-
-      <!-- Rama descendente en salvia claro -->
-      <g>
-        <path d="M76 155 C66 222, 56 286, 42 362" stroke="#8CA692" stroke-width="1.4" stroke-linecap="round" opacity="0.6" />
-        <path d="M68 205 C42 215, 24 236, 18 258 C42 250, 60 232, 68 205 Z" fill="url(#leafSageTL)" />
-        <path d="M64 238 C86 250, 100 272, 102 296 C80 284, 68 264, 64 238 Z" fill="url(#leafSageTL)" />
-        <path d="M56 276 C32 288, 18 308, 14 330 C36 322, 50 302, 56 276 Z" fill="url(#leafSageTL)" />
-        <path d="M50 308 C68 320, 78 340, 78 360 C60 348, 52 330, 50 308 Z" fill="url(#leafSageTL)" />
-      </g>
-
-      <!-- Rama superior horizontal de eucalipto -->
-      <g>
-        <path d="M130 92 C192 78, 258 58, 336 22" stroke="#4D6D5B" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
-        <path d="M168 82 C190 52, 228 44, 256 54 C232 76, 198 86, 168 82 Z" fill="url(#leafDarkTL)" />
-        <path d="M214 68 C236 86, 266 94, 294 84 C272 64, 242 58, 214 68 Z" fill="url(#leafDarkTL)" />
-        <ellipse cx="266" cy="40" rx="18" ry="13" transform="rotate(-18 266 40)" fill="url(#leafSageTL)" />
-        <ellipse cx="298" cy="24" rx="15" ry="11" transform="rotate(-24 298 24)" fill="url(#leafDarkTL)" />
-        <ellipse cx="322" cy="52" rx="14" ry="10" transform="rotate(14 322 52)" fill="url(#leafSageTL)" />
-        <!-- Pequeñas bayas/puntos -->
-        <circle cx="242" cy="108" r="3.2" fill="#3D5D4C" opacity="0.65" />
-        <circle cx="256" cy="116" r="2.4" fill="#3D5D4C" opacity="0.55" />
-        <circle cx="228" cy="118" r="2.1" fill="#6F8C78" opacity="0.55" />
-        <circle cx="195" cy="138" r="2.6" fill="#3D5D4C" opacity="0.5" />
-      </g>
-
-      <!-- Hojas grandes cerca de la rosa -->
-      <path d="M105 148 C82 184, 72 222, 82 254 C106 232, 118 190, 105 148 Z" fill="url(#leafDarkTL)" />
-      <path d="M132 142 C126 176, 138 206, 162 222 C164 190, 154 162, 132 142 Z" fill="url(#leafOliveTL)" />
-      <path d="M148 118 C178 128, 202 152, 210 180 C180 172, 158 148, 148 118 Z" fill="url(#leafOliveTL)" />
-      <path d="M88 68 C62 42, 34 32, 8 36 C24 62, 54 78, 88 68 Z" fill="url(#leafDarkTL)" />
-
-      <!-- Rosa acuarela suave -->
-      <g transform="translate(106 106)">
-        <ellipse cx="-26" cy="-12" rx="34" ry="26" transform="rotate(-24 -26 -12)" fill="url(#roseOuterTL)" />
-        <ellipse cx="22" cy="-24" rx="32" ry="24" transform="rotate(20 22 -24)" fill="url(#roseOuterTL)" />
-        <ellipse cx="32" cy="14" rx="30" ry="25" transform="rotate(-12 32 14)" fill="url(#roseOuterTL)" />
-        <ellipse cx="-14" cy="28" rx="32" ry="23" transform="rotate(18 -14 28)" fill="url(#roseOuterTL)" />
-        <ellipse cx="4" cy="4" rx="28" ry="24" fill="url(#roseInnerTL)" />
-        <path d="M-12 2 C-12 -10, 6 -16, 14 -6 C20 2, 12 16, 0 14 C-10 12, -10 2, -2 -2 C4 -4, 8 0, 6 5" stroke="#D29F90" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.65" />
-      </g>
-    </svg>
-
-    <!-- Detalle botánico acuarela abajo a la derecha -->
-    <svg class="floral-corner floral-br" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <filter id="wcSoftBR" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="12" />
-        </filter>
-        <linearGradient id="leafDarkBR" x1="1" y1="1" x2="0" y2="0">
-          <stop offset="0%" stop-color="#2F5241" stop-opacity="0.88" />
-          <stop offset="100%" stop-color="#5B7E6A" stop-opacity="0.58" />
-        </linearGradient>
-        <linearGradient id="leafSageBR" x1="1" y1="1" x2="0" y2="0">
-          <stop offset="0%" stop-color="#89A690" stop-opacity="0.64" />
-          <stop offset="100%" stop-color="#C0D2C1" stop-opacity="0.34" />
-        </linearGradient>
-        <linearGradient id="leafOliveBR" x1="1" y1="1" x2="0" y2="0">
-          <stop offset="0%" stop-color="#9EB47F" stop-opacity="0.74" />
-          <stop offset="100%" stop-color="#D2DEB9" stop-opacity="0.44" />
-        </linearGradient>
-      </defs>
-
-      <!-- Velos acuarela -->
-      <circle cx="290" cy="300" r="84" fill="#C4D4C3" opacity="0.34" filter="url(#wcSoftBR)" />
-      <circle cx="215" cy="330" r="58" fill="#EBD8CA" opacity="0.32" filter="url(#wcSoftBR)" />
-
-      <!-- Ramita dorada delicada -->
-      <g stroke="#C6A77D" stroke-width="1.2" stroke-linecap="round" opacity="0.78">
-        <path d="M275 362 C230 350, 192 332, 152 310" />
-        <path d="M214 342 C196 322, 174 316, 154 322 C170 338, 192 346, 214 342 Z" fill="none" />
-        <path d="M242 350 C230 332, 224 314, 232 298 C246 314, 250 332, 242 350 Z" fill="none" />
-      </g>
-
-      <!-- Rama vertical en salvia claro -->
-      <g>
-        <path d="M332 330 C338 258, 344 188, 356 108" stroke="#8BA591" stroke-width="1.4" stroke-linecap="round" opacity="0.58" />
-        <path d="M336 254 C312 242, 294 222, 288 198 C312 208, 328 228, 336 254 Z" fill="url(#leafSageBR)" />
-        <path d="M340 218 C362 204, 372 184, 374 162 C354 174, 344 194, 340 218 Z" fill="url(#leafSageBR)" />
-        <path d="M344 182 C322 170, 308 150, 304 128 C326 138, 338 158, 344 182 Z" fill="url(#leafSageBR)" />
-        <path d="M350 144 C368 132, 376 114, 376 96 C360 108, 352 124, 350 144 Z" fill="url(#leafSageBR)" />
-      </g>
-
-      <!-- Hojas principales oscuras y oliva -->
-      <path d="M312 318 C310 272, 326 232, 352 204 C358 246, 344 288, 312 318 Z" fill="url(#leafDarkBR)" />
-      <path d="M294 334 C258 310, 234 274, 228 238 C264 256, 288 292, 294 334 Z" fill="url(#leafOliveBR)" />
-      <path d="M280 344 C242 346, 208 362, 186 380 C224 380, 258 368, 280 344 Z" fill="url(#leafDarkBR)" />
-      <path d="M324 336 C348 318, 368 308, 384 312 C372 332, 350 342, 324 336 Z" fill="url(#leafOliveBR)" />
-
-      <!-- Detalles de bayas -->
-      <circle cx="268" cy="276" r="3" fill="#2F5241" opacity="0.6" />
-      <circle cx="256" cy="264" r="2.2" fill="#2F5241" opacity="0.5" />
-      <circle cx="282" cy="260" r="2.2" fill="#6F8C78" opacity="0.5" />
-    </svg>
+    <img src="flores.png" alt="" class="floral-corner floral-tl" loading="eager" decoding="async" aria-hidden="true" onerror="this.style.display='none'" />
+    <img src="flores.png" alt="" class="floral-corner floral-br" loading="eager" decoding="async" aria-hidden="true" onerror="this.style.display='none'" />
 
     <div class="hero-content">
       <p id="guestGreeting" class="guest-greeting"></p>
@@ -925,45 +960,53 @@
     <!-- REGALOS -->
     <section id="regalos" class="gifts-section reveal">
       <div class="container">
-        <div class="section-header">
-          <h2>Si querés regalarnos</h2>
-        </div>
-
-        <div class="bank-card">
-          <!-- Cuenta en Dólares -->
-          <div class="bank-block">
-            <div class="bank-header">
-              <h3 class="bank-title">BROU USD <span class="bank-owner">/ Barbara Venosa</span></h3>
-            </div>
-
-            <div class="account-row">
-              <div class="account-info">
-                <span class="account-number">00188577600002</span>
-              </div>
-              <button type="button" class="btn-copy" data-copy="00188577600002">Copiar</button>
-            </div>
+        <div class="gifts-box">
+          <div class="gifts-head">
+            <svg class="gifts-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1" />
+              <path d="M12 8v13" />
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+            </svg>
+            <h2 class="gifts-title">Si querés regalarnos</h2>
           </div>
 
-          <!-- Cuenta en Pesos -->
-          <div class="bank-block">
-            <div class="bank-header">
-              <h3 class="bank-title">Santander $ <span class="bank-owner">/ Alvaro Ceballos</span></h3>
+          <div class="bank-list">
+            <!-- Cuenta en Dólares -->
+            <div class="bank-block">
+              <div class="bank-header">
+                <h3 class="bank-title">BROU USD <span class="bank-owner">/ Barbara Venosa</span></h3>
+              </div>
+
+              <div class="account-row">
+                <div class="account-info">
+                  <span class="account-number">00188577600002</span>
+                </div>
+                <button type="button" class="btn-copy" data-copy="00188577600002">Copiar</button>
+              </div>
             </div>
 
-            <div class="account-row">
-              <div class="account-info">
-                <span class="account-label">Desde Santander · Suc. 70 - Golf</span>
-                <span class="account-number">7003113820</span>
+            <!-- Cuenta en Pesos -->
+            <div class="bank-block">
+              <div class="bank-header">
+                <h3 class="bank-title">Santander $ <span class="bank-owner">/ Alvaro Ceballos</span></h3>
               </div>
-              <button type="button" class="btn-copy" data-copy="7003113820">Copiar</button>
-            </div>
 
-            <div class="account-row">
-              <div class="account-info">
-                <span class="account-label">Desde otros bancos</span>
-                <span class="account-number">0070007003113820</span>
+              <div class="account-row">
+                <div class="account-info">
+                  <span class="account-label">Desde Santander · Suc. 70 - Golf</span>
+                  <span class="account-number">7003113820</span>
+                </div>
+                <button type="button" class="btn-copy" data-copy="7003113820">Copiar</button>
               </div>
-              <button type="button" class="btn-copy" data-copy="0070007003113820">Copiar</button>
+
+              <div class="account-row">
+                <div class="account-info">
+                  <span class="account-label">Desde otros bancos</span>
+                  <span class="account-number">0070007003113820</span>
+                </div>
+                <button type="button" class="btn-copy" data-copy="0070007003113820">Copiar</button>
+              </div>
             </div>
           </div>
         </div>
@@ -975,10 +1018,11 @@
       <div class="container">
         <div class="section-header">
           <h2>Confirmar asistencia</h2>
+          <p class="rsvp-deadline">Por favor, confirmá hasta el 18 de enero</p>
         </div>
 
         <div class="rsvp-card">
-          <form id="rsvpForm">
+          <form id="rsvpForm" novalidate>
             <div class="form-group">
               <label class="form-label" for="guestName">Nombre y apellido</label>
               <input
@@ -986,6 +1030,7 @@
                 id="guestName"
                 name="guestName"
                 placeholder="Ej. María González"
+                autocomplete="name"
                 required
               />
             </div>
@@ -1005,7 +1050,7 @@
             </div>
 
             <div id="attendingOnly">
-              <div class="form-group">
+              <div id="transportGroup" class="form-group">
                 <span class="form-label">¿Necesitás transporte?</span>
                 <span class="form-helper">Una amiga se va a encargar de alquilar ómnibus para el traslado.</span>
                 <div class="choice-grid">
@@ -1029,6 +1074,7 @@
                   name="guestPhone"
                   placeholder="Ej. 099 123 456"
                   autocomplete="tel"
+                  inputmode="tel"
                 />
               </div>
 
@@ -1062,12 +1108,15 @@
               ></textarea>
             </div>
 
+            <p id="formError" class="form-error hidden" role="alert"></p>
+
             <button type="submit" id="submitBtn" class="btn btn-primary">Confirmar asistencia</button>
           </form>
 
           <div id="rsvpSuccess" class="rsvp-success hidden">
             <h3>¡Gracias por confirmar!</h3>
-            <p>Ya registramos tu respuesta. Nos vemos el 13 de febrero.</p>
+            <p id="rsvpSuccessText">Ya registramos tu respuesta. Nos vemos el 13 de febrero.</p>
+            <button type="button" id="addAnotherBtn" class="btn-link">Confirmar otra persona</button>
           </div>
         </div>
       </div>
@@ -1165,53 +1214,107 @@
       document.body.removeChild(ta);
     }
 
-    // 4. Lógica condicional: asistencia -> transporte -> celular
+    // 4. Lógica condicional y validación del formulario
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const rsvpSuccessText = document.getElementById('rsvpSuccessText');
+    const addAnotherBtn = document.getElementById('addAnotherBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const formError = document.getElementById('formError');
+
+    const guestNameInput = document.getElementById('guestName');
     const attYes = document.getElementById('attYes');
     const busYes = document.getElementById('busYes');
     const busNo = document.getElementById('busNo');
     const attendingOnly = document.getElementById('attendingOnly');
+    const transportGroup = document.getElementById('transportGroup');
     const phoneGroup = document.getElementById('phoneGroup');
     const phoneInput = document.getElementById('guestPhone');
+
+    let isSubmitting = false;
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.remove('hidden');
+    }
+
+    function clearError() {
+      formError.textContent = '';
+      formError.classList.add('hidden');
+    }
 
     function syncFormFields() {
       const isAttending = attYes.checked;
       attendingOnly.classList.toggle('hidden', !isAttending);
 
-      busYes.required = isAttending;
-      busNo.required = isAttending;
-
       const needsBus = isAttending && busYes.checked;
       phoneGroup.classList.toggle('hidden', !needsBus);
-      phoneInput.required = needsBus;
       if (!needsBus) {
         phoneInput.value = '';
       }
+      clearError();
     }
 
     document.querySelectorAll('input[name="attendance"], input[name="transport"]').forEach((el) => {
       el.addEventListener('change', syncFormFields);
     });
+    guestNameInput.addEventListener('input', clearError);
+    phoneInput.addEventListener('input', clearError);
     syncFormFields();
 
-    // 5. Envío del formulario (Google Sheets o respaldo WhatsApp)
-    const rsvpForm = document.getElementById('rsvpForm');
-    const rsvpSuccess = document.getElementById('rsvpSuccess');
-    const submitBtn = document.getElementById('submitBtn');
+    // Formatea celulares uruguayos con espacios para que Google Sheets conserve el 0 inicial
+    function formatPhoneForSheet(raw) {
+      let digits = raw.replace(/\D/g, '');
+      if (/^5989\d{7}$/.test(digits)) {
+        digits = '0' + digits.slice(3);
+      }
+      if (/^09\d{7}$/.test(digits)) {
+        return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+      }
+      return raw.replace(/^\+/, '').trim();
+    }
 
+    // 5. Envío del formulario (Google Sheets o respaldo WhatsApp)
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+      clearError();
 
-      const name = document.getElementById('guestName').value.trim();
+      const name = guestNameInput.value.trim();
       const isAttending = attYes.checked;
       const attendance = document.querySelector('input[name="attendance"]:checked').value;
       const transportChecked = document.querySelector('input[name="transport"]:checked');
+
+      if (!name) {
+        showError('Por favor, ingresá tu nombre y apellido.');
+        guestNameInput.focus();
+        return;
+      }
+
+      if (isAttending && !transportChecked) {
+        showError('Por favor, indicá si necesitás transporte para poder organizar los ómnibus.');
+        transportGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      let phone = '';
+      if (isAttending && busYes.checked) {
+        const rawPhone = phoneInput.value.trim();
+        if (rawPhone.replace(/\D/g, '').length < 8) {
+          showError('Por favor, ingresá un número de celular válido para que te contacten.');
+          phoneInput.focus();
+          return;
+        }
+        phone = formatPhoneForSheet(rawPhone);
+      }
+
       const transport = isAttending && transportChecked ? transportChecked.value : '';
-      const phone = isAttending && busYes.checked ? phoneInput.value.trim() : '';
       const diet = isAttending ? document.getElementById('diet').value.trim() : '';
       const song = isAttending ? document.getElementById('song').value.trim() : '';
       const message = document.getElementById('message').value.trim();
 
       if (CONFIG.googleSheetUrl) {
+        isSubmitting = true;
         submitBtn.disabled = true;
         submitBtn.textContent = 'Enviando...';
 
@@ -1231,12 +1334,17 @@
             mode: 'no-cors',
             body: payload
           });
+          rsvpSuccessText.textContent = isAttending
+            ? 'Ya registramos tu respuesta. Nos vemos el 13 de febrero.'
+            : 'Ya registramos tu respuesta. ¡Gracias por avisarnos!';
           rsvpForm.classList.add('hidden');
           rsvpSuccess.classList.remove('hidden');
         } catch (err) {
+          showError('No pudimos enviar la confirmación. Revisá tu conexión y probá de nuevo.');
+        } finally {
+          isSubmitting = false;
           submitBtn.disabled = false;
           submitBtn.textContent = 'Confirmar asistencia';
-          alert('No pudimos enviar la confirmación. Probá de nuevo en unos segundos.');
         }
         return;
       }
@@ -1259,20 +1367,37 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     });
 
-    // 6. Animación suave al scrollear
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
+    // 6. Confirmar otra persona desde el mismo celular
+    addAnotherBtn.addEventListener('click', () => {
+      rsvpForm.reset();
+      guestNameInput.value = '';
+      attYes.checked = true;
+      busYes.checked = false;
+      busNo.checked = false;
+      syncFormFields();
+      rsvpSuccess.classList.add('hidden');
+      rsvpForm.classList.remove('hidden');
+      guestNameInput.focus();
+    });
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    // 7. Animación suave al scrollear (con respaldo si el navegador no soporta IntersectionObserver)
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('visible'));
+    }
   </script>
 </body>
 </html>
