@@ -4,14 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alvaro &amp; Bárbara — 13.02.2027</title>
-  <meta name="description" content="Nos casamos el 13 de febrero de 2027. Te invitamos a celebrar con nosotros." />
+  <meta name="description" content="Nos casamos el 13 de febrero de 2027. Confirmá tu asistencia hasta el 18 de enero." />
   <meta name="theme-color" content="#2F5241" />
+  <link rel="canonical" href="https://barbyalvaro.vercel.app/" />
 
-  <!-- Vista previa al compartir por WhatsApp (reemplazar TU-LINK por tu dominio final de Vercel) -->
+  <!-- Vista previa al compartir por WhatsApp y redes -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_UY" />
+  <meta property="og:site_name" content="Alvaro &amp; Bárbara" />
+  <meta property="og:url" content="https://barbyalvaro.vercel.app/" />
   <meta property="og:title" content="Alvaro &amp; Bárbara — 13 de febrero de 2027" />
   <meta property="og:description" content="Nos casamos y queremos celebrarlo con vos. Confirmá tu asistencia hasta el 18 de enero." />
-  <meta property="og:image" content="https://TU-LINK.vercel.app/flores.png" />
+  <meta property="og:image" content="https://barbyalvaro.vercel.app/preview.jpg" />
+  <meta property="og:image:secure_url" content="https://barbyalvaro.vercel.app/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Invitación de casamiento de Alvaro y Bárbara" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alvaro &amp; Bárbara — 13 de febrero de 2027" />
+  <meta name="twitter:description" content="Nos casamos y queremos celebrarlo con vos. Confirmá tu asistencia hasta el 18 de enero." />
+  <meta name="twitter:image" content="https://barbyalvaro.vercel.app/preview.jpg" />
 
   <!-- Ícono de pestaña -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232F5241'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF7F2' font-family='Georgia,serif' font-size='22'%3EA%26B%3C/text%3E%3C/svg%3E" />
@@ -82,6 +96,10 @@
       z-index: 1;
     }
 
+    a, button, label {
+      -webkit-tap-highlight-color: transparent;
+    }
+
     .container {
       width: 100%;
       max-width: 600px;
@@ -143,8 +161,9 @@
       }
     }
 
-    /* Portada con flores reales en acuarela */
+    /* Portada con flores en acuarela */
     .hero {
+      min-height: 100vh;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
@@ -179,7 +198,7 @@
       max-width: 520px;
     }
 
-    /* Flores reales en acuarela (flores.png en la misma carpeta que index.html) */
+    /* Flores en acuarela (flores.jpg liviana en la misma carpeta que index.html) */
     .floral-corner {
       position: absolute;
       pointer-events: none;
@@ -269,6 +288,14 @@
       color: var(--ink-soft);
       margin-top: 4px;
       display: block;
+    }
+
+    .countdown-today {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--primary);
+      padding: 2px 10px;
     }
 
     .scroll-hint {
@@ -860,8 +887,8 @@
 
   <!-- PORTADA -->
   <header class="hero">
-    <img src="flores.png" alt="" class="floral-corner floral-tl" loading="eager" decoding="async" aria-hidden="true" onerror="this.style.display='none'" />
-    <img src="flores.png" alt="" class="floral-corner floral-br" loading="eager" decoding="async" aria-hidden="true" onerror="this.style.display='none'" />
+    <img src="flores.jpg" alt="" width="760" height="760" class="floral-corner floral-tl" loading="eager" decoding="async" aria-hidden="true" onerror="this.style.display='none'" />
+    <img src="flores.jpg" alt="" width="760" height="760" class="floral-corner floral-br" loading="eager" decoding="async" aria-hidden="true" onerror="this.style.display='none'" />
 
     <div class="hero-content">
       <p id="guestGreeting" class="guest-greeting"></p>
@@ -869,7 +896,7 @@
       <h1 class="hero-names">Alvaro<span class="amp">&amp;</span>Bárbara</h1>
       <p class="hero-date">13 · Febrero · 2027</p>
 
-      <div class="countdown" aria-label="Cuenta regresiva">
+      <div id="countdownBox" class="countdown" aria-label="Cuenta regresiva">
         <div class="countdown-item">
           <span class="countdown-num" id="cd-days">--</span>
           <span class="countdown-label">Días</span>
@@ -982,7 +1009,7 @@
                 <div class="account-info">
                   <span class="account-number">00188577600002</span>
                 </div>
-                <button type="button" class="btn-copy" data-copy="00188577600002">Copiar</button>
+                <button type="button" class="btn-copy" data-copy="00188577600002" aria-label="Copiar cuenta BROU en dólares">Copiar</button>
               </div>
             </div>
 
@@ -997,7 +1024,7 @@
                   <span class="account-label">Desde Santander · Suc. 70 - Golf</span>
                   <span class="account-number">7003113820</span>
                 </div>
-                <button type="button" class="btn-copy" data-copy="7003113820">Copiar</button>
+                <button type="button" class="btn-copy" data-copy="7003113820" aria-label="Copiar cuenta Santander para transferencias dentro de Santander">Copiar</button>
               </div>
 
               <div class="account-row">
@@ -1005,7 +1032,7 @@
                   <span class="account-label">Desde otros bancos</span>
                   <span class="account-number">0070007003113820</span>
                 </div>
-                <button type="button" class="btn-copy" data-copy="0070007003113820">Copiar</button>
+                <button type="button" class="btn-copy" data-copy="0070007003113820" aria-label="Copiar cuenta Santander para transferencias desde otros bancos">Copiar</button>
               </div>
             </div>
           </div>
@@ -1031,6 +1058,7 @@
                 name="guestName"
                 placeholder="Ej. María González"
                 autocomplete="name"
+                maxlength="100"
                 required
               />
             </div>
@@ -1075,6 +1103,7 @@
                   placeholder="Ej. 099 123 456"
                   autocomplete="tel"
                   inputmode="tel"
+                  maxlength="30"
                 />
               </div>
 
@@ -1085,6 +1114,7 @@
                   id="diet"
                   name="diet"
                   placeholder="Celíaco, vegetariano, alergias..."
+                  maxlength="150"
                 />
               </div>
 
@@ -1095,6 +1125,7 @@
                   id="song"
                   name="song"
                   placeholder="Tema o artista..."
+                  maxlength="150"
                 />
               </div>
             </div>
@@ -1105,6 +1136,7 @@
                 id="message"
                 name="message"
                 placeholder="Dejanos un saludo o aclaración..."
+                maxlength="400"
               ></textarea>
             </div>
 
@@ -1114,7 +1146,7 @@
           </form>
 
           <div id="rsvpSuccess" class="rsvp-success hidden">
-            <h3>¡Gracias por confirmar!</h3>
+            <h3 id="rsvpSuccessTitle">¡Gracias por confirmar!</h3>
             <p id="rsvpSuccessText">Ya registramos tu respuesta. Nos vemos el 13 de febrero.</p>
             <button type="button" id="addAnotherBtn" class="btn-link">Confirmar otra persona</button>
           </div>
@@ -1131,7 +1163,6 @@
   <script>
     const CONFIG = {
       googleSheetUrl: 'https://script.google.com/macros/s/AKfycbyRVy6oi3hlvVRelTZ1jNhUaQJqXFnDNCrDX-QM2SPkX5hk5M9BEM3bYnmQInuUAbwx/exec',
-      whatsappNumber: '59899000000',
       weddingDateISO: '2027-02-13T19:30:00-03:00'
     };
 
@@ -1154,18 +1185,18 @@
     // 2. Cuenta regresiva
     (function initCountdown() {
       const target = new Date(CONFIG.weddingDateISO).getTime();
+      const box = document.getElementById('countdownBox');
       const dEl = document.getElementById('cd-days');
       const hEl = document.getElementById('cd-hours');
       const mEl = document.getElementById('cd-mins');
       const sEl = document.getElementById('cd-secs');
+      let timerId = null;
 
       function update() {
         const diff = target - Date.now();
         if (diff <= 0) {
-          dEl.textContent = '0';
-          hEl.textContent = '00';
-          mEl.textContent = '00';
-          sEl.textContent = '00';
+          box.innerHTML = '<span class="countdown-today">¡Llegó el gran día!</span>';
+          if (timerId) clearInterval(timerId);
           return;
         }
         dEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
@@ -1175,19 +1206,21 @@
       }
 
       update();
-      setInterval(update, 1000);
+      timerId = setInterval(update, 1000);
     })();
 
-    // 3. Copiar cuentas
+    // 3. Copiar cuentas (con protección ante doble clic y soporte iOS)
     document.querySelectorAll('.btn-copy').forEach((btn) => {
+      let resetTimer = null;
+
       btn.addEventListener('click', () => {
         const text = btn.getAttribute('data-copy');
         const markCopied = () => {
-          const original = btn.textContent;
           btn.textContent = '¡Copiado!';
           btn.classList.add('copied');
-          setTimeout(() => {
-            btn.textContent = original;
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.textContent = 'Copiar';
             btn.classList.remove('copied');
           }, 1800);
         };
@@ -1203,10 +1236,12 @@
     function fallbackCopy(text, onSuccess) {
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
+      ta.setSelectionRange(0, 99999);
       try {
         document.execCommand('copy');
         onSuccess();
@@ -1217,6 +1252,7 @@
     // 4. Lógica condicional y validación del formulario
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const rsvpSuccessTitle = document.getElementById('rsvpSuccessTitle');
     const rsvpSuccessText = document.getElementById('rsvpSuccessText');
     const addAnotherBtn = document.getElementById('addAnotherBtn');
     const submitBtn = document.getElementById('submitBtn');
@@ -1262,19 +1298,22 @@
     phoneInput.addEventListener('input', clearError);
     syncFormFields();
 
-    // Formatea celulares uruguayos con espacios para que Google Sheets conserve el 0 inicial
+    // Formatea celulares para que Google Sheets nunca borre el 0 inicial
     function formatPhoneForSheet(raw) {
       let digits = raw.replace(/\D/g, '');
       if (/^5989\d{7}$/.test(digits)) {
         digits = '0' + digits.slice(3);
+      } else if (/^9\d{7}$/.test(digits)) {
+        digits = '0' + digits;
       }
       if (/^09\d{7}$/.test(digits)) {
         return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
       }
-      return raw.replace(/^\+/, '').trim();
+      const cleaned = raw.replace(/^\+/, '').trim();
+      return /^0\d+$/.test(cleaned) ? `'${cleaned}` : cleaned;
     }
 
-    // 5. Envío del formulario (Google Sheets o respaldo WhatsApp)
+    // 5. Envío del formulario a Google Sheets
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isSubmitting) return;
@@ -1313,58 +1352,42 @@
       const song = isAttending ? document.getElementById('song').value.trim() : '';
       const message = document.getElementById('message').value.trim();
 
-      if (CONFIG.googleSheetUrl) {
-        isSubmitting = true;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando...';
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
 
-        const payload = new URLSearchParams({
-          nombre: name,
-          asistencia: attendance,
-          transporte: transport,
-          celular: phone,
-          restricciones: diet,
-          cancion: song,
-          mensaje: message
+      const payload = new URLSearchParams({
+        nombre: name,
+        asistencia: attendance,
+        transporte: transport,
+        celular: phone,
+        restricciones: diet,
+        cancion: song,
+        mensaje: message
+      });
+
+      try {
+        await fetch(CONFIG.googleSheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
         });
-
-        try {
-          await fetch(CONFIG.googleSheetUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            body: payload
-          });
-          rsvpSuccessText.textContent = isAttending
-            ? 'Ya registramos tu respuesta. Nos vemos el 13 de febrero.'
-            : 'Ya registramos tu respuesta. ¡Gracias por avisarnos!';
-          rsvpForm.classList.add('hidden');
-          rsvpSuccess.classList.remove('hidden');
-        } catch (err) {
-          showError('No pudimos enviar la confirmación. Revisá tu conexión y probá de nuevo.');
-        } finally {
-          isSubmitting = false;
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Confirmar asistencia';
-        }
-        return;
+        rsvpSuccessTitle.textContent = isAttending
+          ? '¡Gracias por confirmar!'
+          : '¡Gracias por avisarnos!';
+        rsvpSuccessText.textContent = isAttending
+          ? 'Ya registramos tu respuesta. Nos vemos el 13 de febrero.'
+          : 'Lamentamos que no puedas acompañarnos. Ya registramos tu respuesta.';
+        rsvpForm.classList.add('hidden');
+        rsvpSuccess.classList.remove('hidden');
+        rsvpSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        showError('No pudimos enviar la confirmación. Revisá tu conexión y probá de nuevo.');
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirmar asistencia';
       }
-
-      // Respaldo por WhatsApp si googleSheetUrl queda vacío
-      const lines = [
-        `Hola Alvaro & Bárbara! Confirmo desde la invitación:`,
-        `• Nombre: ${name}`,
-        `• Asistencia: ${attendance}`
-      ];
-      if (isAttending) {
-        lines.push(`• Transporte: ${transport}`);
-        if (phone) lines.push(`• Celular: ${phone}`);
-        if (diet) lines.push(`• Restricciones alimentarias: ${diet}`);
-        if (song) lines.push(`• Canción: ${song}`);
-      }
-      if (message) lines.push(`• Mensaje: ${message}`);
-
-      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
     });
 
     // 6. Confirmar otra persona desde el mismo celular
@@ -1380,7 +1403,7 @@
       guestNameInput.focus();
     });
 
-    // 7. Animación suave al scrollear (con respaldo si el navegador no soporta IntersectionObserver)
+    // 7. Animación suave al scrollear
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
@@ -1392,7 +1415,7 @@
             }
           });
         },
-        { threshold: 0.05 }
+        { threshold: 0.04 }
       );
       reveals.forEach((el) => observer.observe(el));
     } else {
